@@ -60,9 +60,19 @@ function receivePageWithoutManifest(): Plugin {
   };
 }
 
+/**
+ * Bundle analysis with Vite DevTools' Rolldown panel, enabled only by `pnpm analyze`.
+ * The analysis build goes to `.analyze/` instead of `dist/`: DevTools output must not be deployed,
+ * and the PWA glob would otherwise precache it. View it with `pnpm analyze:preview` at `/__devtools/`.
+ */
+const ANALYZE_OUT_DIR = '.analyze';
+const analyze = Boolean(process.env.ANALYZE);
+
 export default defineConfig({
   // Relative asset paths, so the same build runs under a GitHub Pages subpath, a custom domain or a LAN address.
   base: './',
+  // The report is written next to the app build; open it with `pnpm analyze:preview`.
+  devtools: analyze ? { apply: 'build', build: { withApp: true } } : false,
   plugins: [
     /**
      * https://inspector.fe-dev.cn/guide/start.html
@@ -124,6 +134,7 @@ export default defineConfig({
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   build: {
+    outDir: analyze ? ANALYZE_OUT_DIR : 'dist',
     // Images and fonts ship as separate files, never as inline data URIs.
     assetsInlineLimit: 0,
     rolldownOptions: {

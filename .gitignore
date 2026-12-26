@@ -284,6 +284,7 @@ blob-report/
 *.tar
 
 # Local files
+.analyze
 *.local
 *.local.*
 *.local/
