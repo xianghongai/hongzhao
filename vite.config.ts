@@ -71,8 +71,8 @@ const analyze = Boolean(process.env.ANALYZE);
 export default defineConfig({
   // Relative asset paths, so the same build runs under a GitHub Pages subpath, a custom domain or a LAN address.
   base: './',
-  // The report is written next to the app build; open it with `pnpm analyze:preview`.
-  devtools: analyze ? { apply: 'build', build: { withApp: true } } : false,
+  // Enabled in dev for local inspection (and the browser extension); in build only when `pnpm analyze` runs.
+  devtools: analyze ? { apply: 'build', build: { withApp: true } } : { apply: 'serve' },
   plugins: [
     /**
      * https://inspector.fe-dev.cn/guide/start.html
