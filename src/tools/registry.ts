@@ -1,9 +1,9 @@
-import { ShieldKeyholeIcon, type LucideIcon, QrCodeIcon, GlobeLockIcon } from 'lucide-react';
+import { ArrowLeftRightIcon, GlobeLockIcon, type LucideIcon, QrCodeIcon, ShieldKeyholeIcon } from 'lucide-react';
 import { type ComponentType, type LazyExoticComponent, lazy } from 'react';
 
 export interface Tool {
   /** Also names its title and summary in the locale files: `tools.<id>.title`, `tools.<id>.summary`. */
-  id: 'qr' | 'share' | 'otp';
+  id: 'qr' | 'share' | 'transfer' | 'otp';
   /** The hash route, e.g. `#/qr`. */
   path: string;
   icon: LucideIcon;
@@ -23,6 +23,12 @@ export const TOOLS: readonly Tool[] = [
     path: '/share',
     icon: GlobeLockIcon,
     component: lazy(() => import('@/tools/share/share-tool')),
+  },
+  {
+    id: 'transfer',
+    path: '/transfer',
+    icon: ArrowLeftRightIcon,
+    component: lazy(() => import('@/tools/transfer/transfer-tool')),
   },
   {
     id: 'otp',

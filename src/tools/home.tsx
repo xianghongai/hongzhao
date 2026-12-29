@@ -21,7 +21,7 @@ export function Home() {
         <p className="mt-4 text-muted-foreground text-pretty">{t('home.intro')}</p>
       </section>
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {TOOLS.map(({ id, path, icon: Icon }, index) => (
           <motion.li
             key={id}

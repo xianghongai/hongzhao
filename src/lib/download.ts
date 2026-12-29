@@ -1,6 +1,6 @@
 import { QUIET_ZONE, type QrMatrix, qrToSvg } from '@/lib/qr/encode';
 
-function saveBlob(blob: Blob, filename: string): void {
+export function saveBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
