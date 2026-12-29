@@ -383,6 +383,7 @@
       "troubleshoot2": "Allow the browser or OS prompt to find and connect to devices on your local network.",
       "troubleshoot3": "VPNs, virtual network adapters, or Safari without camera permission may hide local addresses; try disabling VPN or starting from the other device."
     },
+    "optionBadge": "Option {{index}}",
     "createTitle": "Start connection",
     "createDescription": "Generate a pairing QR code here for the other device to scan or paste.",
     "createAction": "Create pairing code",

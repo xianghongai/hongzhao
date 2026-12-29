@@ -402,6 +402,7 @@
       "troubleshoot2": "瀏覽器或系統彈出“查找並連接本地網絡設備”提示時，請選擇允許。",
       "troubleshoot3": "VPN、虛擬機多網卡，或 Safari 未授權攝像頭時可能隱藏局域網地址；可嘗試關閉 VPN 或改由另一臺設備發起。"
     },
+    "optionBadge": "方式 {{index}}",
     "createTitle": "發起連接",
     "createDescription": "在這臺設備生成連接二維碼，讓另一臺設備掃描或粘貼加入。",
     "createAction": "創建連接碼",

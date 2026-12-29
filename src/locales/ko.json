@@ -378,6 +378,7 @@
       "troubleshoot2": "브라우저나 시스템에서 ‘로컬 네트워크의 기기 찾기 및 연결’ 권한을 물으면 허용해 주세요.",
       "troubleshoot3": "VPN, 가상 네트워크 어댑터, 또는 카메라 권한이 없는 Safari에서는 로컬 주소가 숨겨질 수 있습니다. VPN을 끄거나 다른 기기에서 시작해 보세요."
     },
+    "optionBadge": "방법 {{index}}",
     "createTitle": "연결 시작",
     "createDescription": "이 기기에서 연결 QR 코드를 만들고, 다른 기기에서 스캔하거나 붙여넣어 참여합니다.",
     "createAction": "연결 코드 만들기",

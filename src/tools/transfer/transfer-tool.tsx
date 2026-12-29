@@ -577,6 +577,7 @@ export default function TransferTool() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
+                    <Badge variant="secondary">{t('transfer.optionBadge', { index: 1 })}</Badge>
                     <QrCodeIcon className="size-4 text-brand" />
                     {t('transfer.createTitle')}
                   </CardTitle>
@@ -596,6 +597,7 @@ export default function TransferTool() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
+                    <Badge variant="secondary">{t('transfer.optionBadge', { index: 2 })}</Badge>
                     <LinkIcon className="size-4 text-brand" />
                     {t('transfer.joinTitle')}
                   </CardTitle>

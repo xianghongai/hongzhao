@@ -375,6 +375,7 @@
       "troubleshoot2": "浏览器或系统弹出“查找并连接本地网络设备”提示时，请选择允许。",
       "troubleshoot3": "VPN、虚拟机多网卡，或 Safari 未授权摄像头时可能隐藏局域网地址；可尝试关闭 VPN 或改由另一台设备发起。"
     },
+    "optionBadge": "方式 {{index}}",
     "createTitle": "发起连接",
     "createDescription": "在这台设备生成连接二维码，让另一台设备扫描或粘贴加入。",
     "createAction": "创建连接码",
