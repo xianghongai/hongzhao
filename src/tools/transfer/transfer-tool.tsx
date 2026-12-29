@@ -47,6 +47,7 @@ import { hashParams, isLoopback, siteBase } from '@/lib/share/link';
 import { formatDateTime } from '@/lib/time';
 import { MAX_FILE_SIZE, MAX_TEXT_LENGTH, formatBytes, formatSpeed, isPreviewableImage } from '@/lib/transfer/protocol';
 import { OFFER_PARAM, SignalError, TRANSFER_ROUTE, answerCode, offerLink, parseSignal } from '@/lib/transfer/signal';
+import { EnvironmentCheckCard } from '@/tools/transfer/environment-card';
 import {
   type ActiveTransfer,
   type TransferItem,
@@ -568,87 +569,90 @@ export default function TransferTool() {
     >
       <div className="grid gap-6">
         {session.phase === 'idle' && (
-          <div className="grid items-start gap-6 lg:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <QrCodeIcon className="size-4 text-brand" />
-                  {t('transfer.createTitle')}
-                </CardTitle>
-                <CardDescription>{t('transfer.createDescription')}</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-4">
-                <Button size="lg" onClick={() => void startAsInitiator()} className="w-fit">
-                  <WifiIcon data-icon="inline-start" />
-                  {t('transfer.createAction')}
-                </Button>
-                <Note icon={InfoIcon}>
-                  <p>{t('transfer.localOnlyNote')}</p>
-                </Note>
-              </CardContent>
-            </Card>
+          <>
+            <div className="grid items-start gap-6 lg:grid-cols-2">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <QrCodeIcon className="size-4 text-brand" />
+                    {t('transfer.createTitle')}
+                  </CardTitle>
+                  <CardDescription>{t('transfer.createDescription')}</CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                  <Button size="lg" onClick={() => void startAsInitiator()} className="w-fit">
+                    <WifiIcon data-icon="inline-start" />
+                    {t('transfer.createAction')}
+                  </Button>
+                  <Note icon={InfoIcon}>
+                    <p>{t('transfer.localOnlyNote')}</p>
+                  </Note>
+                </CardContent>
+              </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <LinkIcon className="size-4 text-brand" />
-                  {t('transfer.joinTitle')}
-                </CardTitle>
-                <CardDescription>{t('transfer.joinDescription')}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form
-                  className="grid gap-4"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    submitOffer(joinInput);
-                  }}
-                >
-                  <Field data-invalid={joinError !== '' || undefined}>
-                    <FieldLabel htmlFor={joinId}>{t('transfer.offerLabel')}</FieldLabel>
-                    <Input
-                      id={joinId}
-                      value={joinInput}
-                      placeholder={t('transfer.offerPlaceholder')}
-                      autoComplete="off"
-                      autoCapitalize="off"
-                      spellCheck={false}
-                      aria-invalid={joinError !== '' || undefined}
-                      onChange={(event) => {
-                        setJoinInput(event.target.value);
-                        setJoinError('');
-                      }}
-                      className="font-mono max-md:placeholder:text-xs"
-                    />
-                    {joinError && <FieldError>{joinError}</FieldError>}
-                  </Field>
-                  <div className="flex flex-wrap gap-2">
-                    <Button type="submit" disabled={joinInput.trim() === ''}>
-                      <ArrowLeftRightIcon data-icon="inline-start" />
-                      {t('transfer.joinAction')}
-                    </Button>
-                    <QrScannerButton
-                      title={t('transfer.scanOfferTitle')}
-                      description={t('transfer.scanOfferDescription')}
-                      autoClose
-                      onDetect={(scanned) => {
-                        const error = submitOffer(scanned);
-                        return error ?? t('transfer.offerScanned');
-                      }}
-                    />
-                    <ImageQrButton
-                      onDetect={(scanned) => {
-                        const error = submitOffer(scanned);
-                        if (error) {
-                          toast.error(error);
-                        }
-                      }}
-                    />
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <LinkIcon className="size-4 text-brand" />
+                    {t('transfer.joinTitle')}
+                  </CardTitle>
+                  <CardDescription>{t('transfer.joinDescription')}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form
+                    className="grid gap-4"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      submitOffer(joinInput);
+                    }}
+                  >
+                    <Field data-invalid={joinError !== '' || undefined}>
+                      <FieldLabel htmlFor={joinId}>{t('transfer.offerLabel')}</FieldLabel>
+                      <Input
+                        id={joinId}
+                        value={joinInput}
+                        placeholder={t('transfer.offerPlaceholder')}
+                        autoComplete="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
+                        aria-invalid={joinError !== '' || undefined}
+                        onChange={(event) => {
+                          setJoinInput(event.target.value);
+                          setJoinError('');
+                        }}
+                        className="font-mono max-md:placeholder:text-xs"
+                      />
+                      {joinError && <FieldError>{joinError}</FieldError>}
+                    </Field>
+                    <div className="flex flex-wrap gap-2">
+                      <Button type="submit" disabled={joinInput.trim() === ''}>
+                        <ArrowLeftRightIcon data-icon="inline-start" />
+                        {t('transfer.joinAction')}
+                      </Button>
+                      <QrScannerButton
+                        title={t('transfer.scanOfferTitle')}
+                        description={t('transfer.scanOfferDescription')}
+                        autoClose
+                        onDetect={(scanned) => {
+                          const error = submitOffer(scanned);
+                          return error ?? t('transfer.offerScanned');
+                        }}
+                      />
+                      <ImageQrButton
+                        onDetect={(scanned) => {
+                          const error = submitOffer(scanned);
+                          if (error) {
+                            toast.error(error);
+                          }
+                        }}
+                      />
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+            <EnvironmentCheckCard />
+          </>
         )}
 
         {(session.phase === 'gathering-offer' || session.phase === 'gathering-answer') && (
@@ -836,35 +840,38 @@ export default function TransferTool() {
         )}
 
         {session.phase === 'failed' && (
-          <Card className="max-w-2xl">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TriangleAlertIcon className="size-4 text-brand" />
-                {t('transfer.failedTitle')}
-              </CardTitle>
-              <CardDescription>
-                {session.failureReason
-                  ? t(`transfer.failure.${session.failureReason}`)
-                  : t('transfer.failure.iceFailed')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-4">
-              <ul className="grid list-disc gap-1.5 pl-5 text-sm text-muted-foreground">
-                <li>{t('transfer.help.troubleshoot1')}</li>
-                <li>{t('transfer.help.troubleshoot2')}</li>
-                <li>{t('transfer.help.troubleshoot3')}</li>
-              </ul>
-              <div className="flex flex-wrap gap-2">
-                <Button onClick={() => void startAsInitiator()}>
-                  <RefreshCwIcon data-icon="inline-start" />
-                  {t('transfer.retry')}
-                </Button>
-                <Button variant="outline" onClick={disconnectSession}>
-                  {t('transfer.back')}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid max-w-2xl gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TriangleAlertIcon className="size-4 text-brand" />
+                  {t('transfer.failedTitle')}
+                </CardTitle>
+                <CardDescription>
+                  {session.failureReason
+                    ? t(`transfer.failure.${session.failureReason}`)
+                    : t('transfer.failure.iceFailed')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4">
+                <ul className="grid list-disc gap-1.5 pl-5 text-sm text-muted-foreground">
+                  <li>{t('transfer.help.troubleshoot1')}</li>
+                  <li>{t('transfer.help.troubleshoot2')}</li>
+                  <li>{t('transfer.help.troubleshoot3')}</li>
+                </ul>
+                <div className="flex flex-wrap gap-2">
+                  <Button onClick={() => void startAsInitiator()}>
+                    <RefreshCwIcon data-icon="inline-start" />
+                    {t('transfer.retry')}
+                  </Button>
+                  <Button variant="outline" onClick={disconnectSession}>
+                    {t('transfer.back')}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+            <EnvironmentCheckCard defaultExpanded />
+          </div>
         )}
 
         {session.phase === 'connected' && (

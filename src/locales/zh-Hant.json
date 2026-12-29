@@ -482,7 +482,61 @@
     "itemDeleted": "已刪除",
     "textCopied": "已複製文本",
     "openLink": "打開鏈接",
-    "download": "下載"
+    "download": "下載",
+    "env": {
+      "title": "客戶端環境檢測",
+      "checking": "正在檢測當前客戶端環境…",
+      "recheck": "重新檢測",
+      "overall": {
+        "ready": "當前環境支持局域網直傳",
+        "warning": "當前環境存在兼容性提示",
+        "blocked": "當前環境可能無法直連"
+      },
+      "readyDetail": "WebRTC 與本機環回正常（{{ms}} ms）",
+      "firefoxMdnsSummary": "Firefox 僅暴露 .local 地址，跨設備直連易失敗",
+      "warningDetail": "請展開查看可能影響建連的項目",
+      "blockedDetail": "請展開查看受阻原因與排查建議",
+      "check": {
+        "webrtc": "WebRTC 接口",
+        "candidates": "局域網地址收集",
+        "loopback": "本機直連自檢",
+        "camera": "攝像頭掃碼"
+      },
+      "webrtc": {
+        "supported": "支持 WebRTC 數據通道",
+        "unsupported": "瀏覽器不支持 WebRTC",
+        "initFailed": "無法初始化 WebRTC 連接"
+      },
+      "candidates": {
+        "directIp": "已收集 {{count}} 個局域網 IP 地址",
+        "mdnsOnly": "已收集 {{count}} 個 mDNS（.local）地址",
+        "mdnsOnlyFirefox": "Firefox 僅收集到 {{count}} 個 mDNS（.local）地址，跨設備直連常受阻",
+        "noCandidates": "未收集到本機局域網地址",
+        "noUsableCandidates": "僅收集到不可直連的候選地址",
+        "skipped": "已跳過"
+      },
+      "loopback": {
+        "connected": "本機環回建連正常（{{ms}} ms）",
+        "iceFailed": "本機 ICE 建連失敗",
+        "timeout": "本機環回建連超時",
+        "error": "本機直連自檢出錯",
+        "skipped": "已跳過"
+      },
+      "camera": {
+        "available": "可用（安全上下文）",
+        "insecureContext": "不可用（非 HTTPS 環境，可粘貼或從圖片識別）",
+        "unavailable": "未檢測到攝像頭接口（可粘貼或從圖片識別）"
+      },
+      "advice": {
+        "webrtcDisabled": "當前瀏覽器不支持或已禁用 WebRTC（如 Firefox 的 <code>media.peerconnection.enabled</code> 設為 false），無法使用局域網直傳。請啟用 WebRTC 或更換現代瀏覽器。",
+        "firefoxMdns": "當前 Firefox 僅提供 .local（mDNS）候選地址，跨設備局域網直連時容易因系統權限、防火牆或路由器屏蔽組播而卡在連接中。建議檢查系統“本地網絡”權限並關閉 VPN，或在 <code>about:config</code> 中將 <code>media.peerconnection.ice.obfuscate_host_addresses</code> 設為 false 後重新檢測，也可改用 Chrome、Edge 或 Safari。",
+        "firefoxBlocked": "Firefox 未收集到可用局域網地址或本機直連失敗。請檢查系統“本地網絡”權限與防火牆、停用攔截 WebRTC 本地 IP 的隱私擴展（如 uBlock Origin），或在 <code>about:config</code> 中確認 <code>media.peerconnection.ice.no_host</code> 與 <code>media.peerconnection.ice.proxy_only</code> 為 false；也可以改用 Chrome、Edge 或 Safari。",
+        "safariHiddenCandidates": "Safari 在授權攝像頭前常會隱藏本機局域網地址。可以先點擊“掃碼”授予權限後再重新檢測，或改由另一臺設備發起連接。",
+        "candidatesBlocked": "未收集到可用局域網候選地址。請檢查系統“本地網絡”權限、是否開啟了屏蔽 WebRTC 的瀏覽器擴展，或關閉 VPN 與代理後重試。",
+        "loopbackFailed": "本機 WebRTC 環回建連未通過，局域網直傳大概率無法連接。請檢查系統防火牆、VPN / 代理設置、本地網絡權限或瀏覽器 WebRTC 相關限制。",
+        "localhostUrl": "當前通過 <code>localhost</code> 訪問，另一臺設備直接掃碼打不開此鏈接；請改用局域網地址、線上站點，或使用“複製連接碼”。"
+      }
+    }
   },
   "errors": {
     "keyKind": {

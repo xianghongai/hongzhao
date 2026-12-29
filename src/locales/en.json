@@ -463,7 +463,61 @@
     "itemDeleted": "Deleted",
     "textCopied": "Text copied",
     "openLink": "Open link",
-    "download": "Download"
+    "download": "Download",
+    "env": {
+      "title": "Client environment check",
+      "checking": "Checking this browser environment…",
+      "recheck": "Re-check",
+      "overall": {
+        "ready": "Ready for LAN transfer",
+        "warning": "Compatibility note for this browser",
+        "blocked": "This browser may not be able to connect"
+      },
+      "readyDetail": "WebRTC and local loopback passed ({{ms}} ms)",
+      "firefoxMdnsSummary": "Firefox exposes .local addresses only; cross-device LAN pairing often fails",
+      "warningDetail": "Expand to review items that may affect pairing",
+      "blockedDetail": "Expand to see what is blocked and how to fix it",
+      "check": {
+        "webrtc": "WebRTC API",
+        "candidates": "Local address gathering",
+        "loopback": "Local loopback test",
+        "camera": "Camera QR scan"
+      },
+      "webrtc": {
+        "supported": "WebRTC DataChannel supported",
+        "unsupported": "WebRTC is not supported in this browser",
+        "initFailed": "Couldn't initialize a WebRTC connection"
+      },
+      "candidates": {
+        "directIp": "Gathered {{count}} LAN IP candidate(s)",
+        "mdnsOnly": "Gathered {{count}} mDNS (.local) candidate(s)",
+        "mdnsOnlyFirefox": "Firefox gathered {{count}} mDNS (.local) candidate(s) only; cross-device LAN pairing often stalls",
+        "noCandidates": "No local network address was gathered",
+        "noUsableCandidates": "Only non-routable local candidates were gathered",
+        "skipped": "Skipped"
+      },
+      "loopback": {
+        "connected": "Local loopback succeeded ({{ms}} ms)",
+        "iceFailed": "Local ICE handshake failed",
+        "timeout": "Local loopback timed out",
+        "error": "Local loopback test errored",
+        "skipped": "Skipped"
+      },
+      "camera": {
+        "available": "Available (secure context)",
+        "insecureContext": "Unavailable on plain HTTP (paste codes or scan from images instead)",
+        "unavailable": "No camera API detected (paste codes or scan from images instead)"
+      },
+      "advice": {
+        "webrtcDisabled": "WebRTC is unavailable or disabled in this browser (for example Firefox's <code>media.peerconnection.enabled</code> set to false). Enable WebRTC or switch to a modern browser.",
+        "firefoxMdns": "Firefox only exposes .local (mDNS) candidates here, which often fail to resolve across devices when OS permissions, firewalls, or routers block multicast. Check your OS Local Network permission and disable VPNs, or open <code>about:config</code> and set <code>media.peerconnection.ice.obfuscate_host_addresses</code> to false, or switch to Chrome, Edge, or Safari.",
+        "firefoxBlocked": "Firefox couldn't gather usable LAN addresses or failed the local loopback test. Check OS Local Network permission and firewall rules, pause privacy extensions that block WebRTC local IPs (such as uBlock Origin), or verify in <code>about:config</code> that <code>media.peerconnection.ice.no_host</code> and <code>media.peerconnection.ice.proxy_only</code> are false—or switch to Chrome, Edge, or Safari.",
+        "safariHiddenCandidates": "Safari often hides local network addresses before camera access is granted. Click Scan to grant permission and re-check, or start the pairing from the other device.",
+        "candidatesBlocked": "No usable local network candidates were gathered. Check OS Local Network permission, disable browser extensions that block WebRTC local IPs, or turn off VPN/proxy settings and re-check.",
+        "loopbackFailed": "The local WebRTC loopback test failed, so LAN pairing is unlikely to connect. Check firewall rules, VPN/proxy settings, OS Local Network permission, or browser WebRTC restrictions.",
+        "localhostUrl": "Opened on <code>localhost</code>, which another device can't open directly from a QR code. Use a LAN IP, the hosted site, or Copy code instead."
+      }
+    }
   },
   "errors": {
     "keyKind": {

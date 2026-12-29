@@ -458,7 +458,61 @@
     "itemDeleted": "삭제했습니다",
     "textCopied": "텍스트를 복사했습니다",
     "openLink": "링크 열기",
-    "download": "다운로드"
+    "download": "다운로드",
+    "env": {
+      "title": "클라이언트 환경 점검",
+      "checking": "현재 클라이언트 환경을 점검하는 중…",
+      "recheck": "다시 점검",
+      "overall": {
+        "ready": "LAN 전송을 사용할 수 있는 환경입니다",
+        "warning": "이 브라우저에 호환성 주의 사항이 있습니다",
+        "blocked": "이 환경에서는 직접 연결이 어려울 수 있습니다"
+      },
+      "readyDetail": "WebRTC 및 로컬 루프백 정상({{ms}} ms)",
+      "firefoxMdnsSummary": "Firefox는 .local 주소만 노출해 기기 간 직접 연결이 자주 실패합니다",
+      "warningDetail": "연결에 영향을 줄 수 있는 항목을 펼쳐 확인하세요",
+      "blockedDetail": "차단된 원인과 해결 방법을 펼쳐 확인하세요",
+      "check": {
+        "webrtc": "WebRTC API",
+        "candidates": "로컬 주소 수집",
+        "loopback": "로컬 연결 자가 점검",
+        "camera": "카메라 QR 스캔"
+      },
+      "webrtc": {
+        "supported": "WebRTC 데이터 채널 지원",
+        "unsupported": "이 브라우저는 WebRTC를 지원하지 않습니다",
+        "initFailed": "WebRTC 연결을 초기화하지 못했습니다"
+      },
+      "candidates": {
+        "directIp": "로컬 IP 주소 {{count}}개를 수집했습니다",
+        "mdnsOnly": "mDNS(.local) 주소 {{count}}개를 수집했습니다",
+        "mdnsOnlyFirefox": "Firefox가 mDNS(.local) 주소 {{count}}개만 수집해 기기 간 직접 연결이 자주 막힙니다",
+        "noCandidates": "로컬 네트워크 주소를 수집하지 못했습니다",
+        "noUsableCandidates": "직접 연결에 사용할 수 없는 후보 주소만 수집되었습니다",
+        "skipped": "건너뜀"
+      },
+      "loopback": {
+        "connected": "로컬 루프백 연결 성공({{ms}} ms)",
+        "iceFailed": "로컬 ICE 연결에 실패했습니다",
+        "timeout": "로컬 루프백 연결 시간이 초과되었습니다",
+        "error": "로컬 연결 점검 중 오류가 발생했습니다",
+        "skipped": "건너뜀"
+      },
+      "camera": {
+        "available": "사용 가능(보안 컨텍스트)",
+        "insecureContext": "사용 불가(HTTP 환경 — 붙여넣기나 이미지 인식 사용 가능)",
+        "unavailable": "카메라 API가 감지되지 않음(붙여넣기나 이미지 인식 사용 가능)"
+      },
+      "advice": {
+        "webrtcDisabled": "이 브라우저에서 WebRTC가 지원되지 않거나 비활성화되어 있습니다(예: Firefox의 <code>media.peerconnection.enabled</code>가 false). WebRTC를 켜거나 다른 최신 브라우저를 사용하세요.",
+        "firefoxMdns": "현재 Firefox는 .local(mDNS) 후보만 제공하며, OS 권한·방화벽·공유기 멀티캐스트 차단으로 기기 간 직접 연결이 멈추는 경우가 많습니다. 시스템 ‘로컬 네트워크’ 권한을 확인하고 VPN을 끄거나, <code>about:config</code>에서 <code>media.peerconnection.ice.obfuscate_host_addresses</code>를 false로 바꾼 뒤 다시 점검하거나 Chrome·Edge·Safari를 사용해 보세요.",
+        "firefoxBlocked": "Firefox가 사용 가능한 로컬 주소를 수집하지 못했거나 로컬 연결 점검에 실패했습니다. 시스템 ‘로컬 네트워크’ 권한과 방화벽을 확인하고, WebRTC 로컬 IP를 차단하는 확장 프로그램(예: uBlock Origin)을 잠시 끄거나, <code>about:config</code>에서 <code>media.peerconnection.ice.no_host</code>와 <code>media.peerconnection.ice.proxy_only</code>가 false인지 확인하세요. Chrome·Edge·Safari를 사용하는 방법도 있습니다.",
+        "safariHiddenCandidates": "Safari는 카메라 권한을 허용하기 전에 로컬 네트워크 주소를 숨기는 경우가 많습니다. 먼저 ‘스캔’을 눌러 권한을 허용한 뒤 다시 점검하거나, 다른 기기에서 연결을 시작해 보세요.",
+        "candidatesBlocked": "사용 가능한 로컬 네트워크 후보 주소를 수집하지 못했습니다. 시스템 ‘로컬 네트워크’ 권한, WebRTC 차단 확장 프로그램, 또는 VPN·프록시 설정을 확인한 뒤 다시 시도하세요.",
+        "loopbackFailed": "로컬 WebRTC 루프백 점검에 실패해 LAN 전송 연결이 어려울 수 있습니다. 방화벽, VPN·프록시 설정, 로컬 네트워크 권한, 브라우저의 WebRTC 제한 설정을 확인하세요.",
+        "localhostUrl": "현재 <code>localhost</code>로 접속해 있어 다른 기기에서 QR 코드로 바로 열 수 없습니다. LAN 주소, 호스팅 사이트, 또는 ‘연결 코드 복사’를 사용하세요."
+      }
+    }
   },
   "errors": {
     "keyKind": {

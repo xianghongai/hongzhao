@@ -461,7 +461,61 @@
     "itemDeleted": "削除しました",
     "textCopied": "テキストをコピーしました",
     "openLink": "リンクを開く",
-    "download": "ダウンロード"
+    "download": "ダウンロード",
+    "env": {
+      "title": "クライアント環境チェック",
+      "checking": "現在のクライアント環境を確認しています…",
+      "recheck": "再チェック",
+      "overall": {
+        "ready": "この環境は LAN 転送に対応しています",
+        "warning": "この環境には互換性に関する注意点があります",
+        "blocked": "この環境では直接接続できない可能性があります"
+      },
+      "readyDetail": "WebRTC とローカルループバックが正常です（{{ms}} ms）",
+      "firefoxMdnsSummary": "Firefox は .local アドレスのみ公開するため、端末間の直接接続が失敗しがちです",
+      "warningDetail": "接続に影響する可能性がある項目を展開して確認してください",
+      "blockedDetail": "ブロックされている原因と対処法を展開して確認してください",
+      "check": {
+        "webrtc": "WebRTC API",
+        "candidates": "ローカルアドレス取得",
+        "loopback": "ローカル接続テスト",
+        "camera": "カメラでの QR 読み取り"
+      },
+      "webrtc": {
+        "supported": "WebRTC データチャネルに対応",
+        "unsupported": "このブラウザーは WebRTC に非対応です",
+        "initFailed": "WebRTC 接続を初期化できませんでした"
+      },
+      "candidates": {
+        "directIp": "ローカル IP アドレスを {{count}} 件取得しました",
+        "mdnsOnly": "mDNS（.local）アドレスを {{count}} 件取得しました",
+        "mdnsOnlyFirefox": "Firefox は mDNS（.local）アドレスのみ {{count}} 件取得しており、端末間の直接接続が不安定です",
+        "noCandidates": "ローカルネットワークアドレスを取得できませんでした",
+        "noUsableCandidates": "直接接続に使えない候補アドレスのみ取得されました",
+        "skipped": "スキップ"
+      },
+      "loopback": {
+        "connected": "ローカルループバック接続に成功（{{ms}} ms）",
+        "iceFailed": "ローカル ICE 接続に失敗しました",
+        "timeout": "ローカルループバック接続がタイムアウトしました",
+        "error": "ローカル接続テストでエラーが発生しました",
+        "skipped": "スキップ"
+      },
+      "camera": {
+        "available": "利用可能（安全なコンテキスト）",
+        "insecureContext": "利用不可（HTTPS 以外の環境。貼り付けや画像読み取りを利用できます）",
+        "unavailable": "カメラ API が見つかりません（貼り付けや画像読み取りを利用できます）"
+      },
+      "advice": {
+        "webrtcDisabled": "このブラウザーでは WebRTC が非対応または無効になっています（Firefox の <code>media.peerconnection.enabled</code> が false など）。WebRTC を有効にするか、別のモダンブラウザーをご利用ください。",
+        "firefoxMdns": "現在の Firefox は .local（mDNS）候補のみを返しており、OS の権限やファイアウォール、ルーターのマルチキャスト制限で端末間の直接接続が止まりやすくなります。OS の「ローカルネットワーク」権限を確認して VPN を切るか、<code>about:config</code> で <code>media.peerconnection.ice.obfuscate_host_addresses</code> を false に設定して再チェックするか、Chrome・Edge・Safari をご利用ください。",
+        "firefoxBlocked": "Firefox で利用可能なローカルアドレスを取得できないか、ローカル接続テストに失敗しました。OS の「ローカルネットワーク」権限やファイアウォールを確認し、WebRTC のローカル IP を遮断する拡張機能（uBlock Origin など）を一時停止するか、<code>about:config</code> で <code>media.peerconnection.ice.no_host</code> と <code>media.peerconnection.ice.proxy_only</code> が false か確認してください。Chrome・Edge・Safari の利用も有効です。",
+        "safariHiddenCandidates": "Safari はカメラ権限を許可する前、ローカルネットワークアドレスを隠すことがあります。先に「スキャン」で権限を許可してから再チェックするか、もう 1 台から接続を開始してください。",
+        "candidatesBlocked": "利用可能なローカルネットワーク候補を取得できませんでした。OS の「ローカルネットワーク」権限、WebRTC を遮断する拡張機能、または VPN・プロキシ設定を確認して再試行してください。",
+        "loopbackFailed": "ローカル WebRTC ループバックテストに失敗したため、LAN 転送も接続できない可能性が高いです。ファイアウォール、VPN・プロキシ、ローカルネットワーク権限、ブラウザーの WebRTC 制限を確認してください。",
+        "localhostUrl": "現在 <code>localhost</code> で開いているため、別の端末から QR コードを直接開けません。LAN アドレス、公開サイト、または「接続コードをコピー」をご利用ください。"
+      }
+    }
   },
   "errors": {
     "keyKind": {
