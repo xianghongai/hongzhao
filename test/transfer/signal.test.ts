@@ -119,6 +119,22 @@ describe('encodeSignal and parseSignal', () => {
     expect(answerQr.ok).toBe(true);
   });
 
+  it('still encodes an 8-candidate mDNS offer link into a QR code without rejecting above DENSE_VERSION', () => {
+    const mdnsCandidates = Array.from(
+      { length: 8 },
+      (_, index) =>
+        `a=candidate:${10000000 + index * 1234567} 1 udp ${2113937151 - index * 100} ` +
+        `c6ef238${index}-5f12-4a1b-8392-1249fa7b123${index}.local ${50000 + index * 111} typ host generation 0 network-id ${index + 1} network-cost 10`
+    );
+    const multiNicSdp = SAMPLE_OFFER_SDP.replace(
+      /a=candidate:.*\r\na=candidate:.*\r\n/,
+      `${mdnsCandidates.join('\r\n')}\r\n`
+    );
+    const offerToken = encodeSignal('offer', multiNicSdp);
+    const qr = encodeQr(offerLink(offerToken, 'https://example.com/hongzhao/'), 'L');
+    expect(qr.ok).toBe(true);
+  });
+
   it('rejects mismatched signal types with clear reason codes', () => {
     const offerToken = encodeSignal('offer', SAMPLE_OFFER_SDP);
     const answerToken = encodeSignal('answer', SAMPLE_ANSWER_SDP);

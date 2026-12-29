@@ -489,11 +489,14 @@ export default function TransferTool() {
     () => (session.answerToken ? answerCode(session.answerToken) : null),
     [session.answerToken]
   );
-  const offerQr = useMemo(() => (fullOfferLink ? encodeQr(fullOfferLink, 'L', DENSE_VERSION) : null), [fullOfferLink]);
-  const answerQr = useMemo(
-    () => (fullAnswerCode ? encodeQr(fullAnswerCode, 'L', DENSE_VERSION) : null),
-    [fullAnswerCode]
-  );
+  const offerQr = useMemo(() => {
+    if (!session.offerToken || !fullOfferLink) {
+      return null;
+    }
+    const byLink = encodeQr(fullOfferLink, 'L');
+    return byLink.ok ? byLink : encodeQr(`offer=${session.offerToken}`, 'L');
+  }, [session.offerToken, fullOfferLink]);
+  const answerQr = useMemo(() => (fullAnswerCode ? encodeQr(fullAnswerCode, 'L') : null), [fullAnswerCode]);
 
   const submitOffer = (raw: string): string | null => {
     setJoinError('');
@@ -553,7 +556,7 @@ export default function TransferTool() {
             </Button>
           )}
           {inHandshake && (
-            <Button variant="outline" size="sm" onClick={disconnectSession}>
+            <Button variant="destructive" size="sm" onClick={disconnectSession}>
               <XIcon data-icon="inline-start" />
               {t('transfer.cancel')}
             </Button>
@@ -671,15 +674,20 @@ export default function TransferTool() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Badge variant="secondary">1</Badge>
+                  <Badge variant="secondary">{t('transfer.stepBadge', { step: 1 })}</Badge>
                   {t('transfer.step1OfferTitle')}
                 </CardTitle>
                 <CardDescription>{t('transfer.step1OfferDescription')}</CardDescription>
               </CardHeader>
               <CardContent className="grid gap-4">
                 {offerQr?.ok ? (
-                  <div className="w-full max-w-64">
-                    <QrCodeView qr={offerQr.qr} label={t('transfer.offerQrLabel')} />
+                  <div className="grid gap-2">
+                    <div className={cn('w-full', offerQr.qr.version > DENSE_VERSION ? 'max-w-80' : 'max-w-64')}>
+                      <QrCodeView qr={offerQr.qr} label={t('transfer.offerQrLabel')} />
+                    </div>
+                    {offerQr.qr.version > DENSE_VERSION && (
+                      <p className="text-xs text-muted-foreground">{t('transfer.denseQrHint')}</p>
+                    )}
                   </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">{t('transfer.qrTooDense')}</p>
@@ -717,7 +725,7 @@ export default function TransferTool() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Badge variant="secondary">2</Badge>
+                  <Badge variant="secondary">{t('transfer.stepBadge', { step: 2 })}</Badge>
                   {t('transfer.step2AnswerTitle')}
                 </CardTitle>
                 <CardDescription>{t('transfer.step2AnswerDescription')}</CardDescription>
@@ -789,8 +797,13 @@ export default function TransferTool() {
             </CardHeader>
             <CardContent className="grid gap-4">
               {answerQr?.ok ? (
-                <div className="w-full max-w-64">
-                  <QrCodeView qr={answerQr.qr} label={t('transfer.answerQrLabel')} />
+                <div className="grid gap-2">
+                  <div className={cn('w-full', answerQr.qr.version > DENSE_VERSION ? 'max-w-80' : 'max-w-64')}>
+                    <QrCodeView qr={answerQr.qr} label={t('transfer.answerQrLabel')} />
+                  </div>
+                  {answerQr.qr.version > DENSE_VERSION && (
+                    <p className="text-xs text-muted-foreground">{t('transfer.denseQrHint')}</p>
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground">{t('transfer.qrTooDense')}</p>
